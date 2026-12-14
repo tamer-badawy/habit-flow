@@ -53,9 +53,9 @@ api.interceptors.response.use(
   async (error) => {
     const request = error.config;
     if (error.response?.status == 401 && !request._retry) {
-      if (error.response.url.includes("/auth/refresh")) {
+      if (error.config?.url.includes("/auth/refresh")) {
         setLocalToken(null);
-        window.dispatchEvent("force-logout");
+        window.dispatchEvent(new Event("force-logout"));
         return Promise.reject(error);
       }
       try {
@@ -73,7 +73,7 @@ api.interceptors.response.use(
         return api(request);
       } catch (err) {
         setLocalToken(null);
-        window.dispatchEvent("force-logout");
+        window.dispatchEvent(new Event("force-logout"));
         return Promise.reject(err);
       }
     }

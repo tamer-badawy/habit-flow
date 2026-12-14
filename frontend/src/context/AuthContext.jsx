@@ -69,6 +69,7 @@ export const AuthProvider = ({ children }) => {
     } finally {
       setToken(null);
       setUser(null);
+      setLocalToken(null);
     }
   };
   return (
