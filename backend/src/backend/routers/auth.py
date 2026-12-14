@@ -62,7 +62,7 @@ async def login_user(form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
     return TokenResponse(access_token= access_token)
 
 @router.post("/logout")
-async def logout(db: SessionDep, refresh_token: str = Cookie(None)):
+async def logout(db: SessionDep, response: Response, refresh_token: str = Cookie(None)):
     if not refresh_token:
         raise HTTPException(status_code= status.HTTP_401_UNAUTHORIZED, detail= "Session expired or missing cookie")
 
@@ -72,6 +72,12 @@ async def logout(db: SessionDep, refresh_token: str = Cookie(None)):
         raise HTTPException(status_code = status.HTTP_401_UNAUTHORIZED, detail= "Session expired, please log in again")
     await db.delete(token_row)
     await db.commit()
+    response.delete_cookie(
+        key= "refresh_token",
+        httponly= True,
+        secure= True,
+        samesite= "lax",
+    )
 
     return {"status": "success", "message": "Account logged out successfully"}
 
