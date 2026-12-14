@@ -91,3 +91,7 @@ Thumbs.db
 *.sublime-project
 *.sublime-workspace
 
+# ==========================================
+# 5. Plan Files
+# ==========================================
+.plans/
